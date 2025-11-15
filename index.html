@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akarayasa - Jasa Desain Grafis & UI/UX Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ... CSS yang sudah ada ... */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth; 
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            // ▼▼▼ WARNA UTAMA DIUBAH ▼▼▼
+                            DEFAULT: '#6366F1', // indigo-500
+                            hover: '#4F46E5',   // indigo-600
+                            // ▲▲▲ WARNA UTAMA DIUBAH ▲▲▲
+                        },
+                        dark: {
+                            900: '#111827',
+                            800: '#1F2937',
+                            700: '#374151',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-900 font-inter antialiased">
+
+    <!-- Perubahan warna di config akan otomatis mengubah tombol ini -->
+    <header class="bg-white/90 backdrop-blur-sm sticky top-0 z-50 shadow-sm border-b border-gray-200">
+        <nav class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="text-3xl font-extrabold text-gray-900">
+                    Akarayasa
+                </a>
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="#layanan" class="text-gray-600 hover:text-primary transition duration-300">Layanan</a>
+                    <a href="#portofolio" class="text-gray-600 hover:text-primary transition duration-300">Portofolio</a>
+                    <a href="#cara-pesan" class="text-gray-600 hover:text-primary transition duration-300">Cara Pesan</a>
+                    <a href="#kritik" class="text-gray-600 hover:text-primary transition duration-300">Kritik/Saran</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#kontak" class="bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                        Hubungi Kami
+                    </a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Perubahan warna di config akan otomatis mengubah tombol ini -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4 bg-white shadow-xl rounded-lg mt-2">
+                <a href="#layanan" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 rounded">Layanan</a>
+                <a href="#portofolio" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 rounded">Portofolio</a>
+                <a href="#cara-pesan" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 rounded">Cara Pesan</a>
+                <a href="#kritik" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 rounded">Kritik/Saran</a>
+                <a href="#kontak" class="block w-full text-center mt-4 bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 rounded-lg transition duration-300 mx-auto max-w-[calc(100%-2rem)]">
+                    Hubungi Kami
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ▼▼▼ GRADASI BACKGROUND HALUS DITAMBAHKAN DI SINI ▼▼▼ -->
+        <section class="py-24 sm:py-32 bg-gradient-to-b from-white to-gray-50">
+            <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
+                
+                <h1 class="text-3xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6 fade-in-element">
+                    Wujudkan Visi Kreatif Anda
+                    <br class="hidden md:block">
+                    <!-- ▼▼▼ JUDUL DIBUAT GRADASI ▼▼▼ -->
+                    Bersama <span class="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">Akarayasa</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10 fade-in-element" style="transition-delay: 100ms;">
+                    Jasa profesional desain logo, poster, dan UI/UX untuk membawa brand Anda ke level berikutnya.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in-element" style="transition-delay: 200ms;">
+                    <a href="https://wa.me/6283167602196?text=Halo%20Akarayasa,%20saya%20tertarik%20dengan%20jasa%20desain%20Anda." target="_blank" class="inline-flex items-center justify-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 hover-lift">
+                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.486 2 2 6.486 2 12C2 17.514 6.486 22 12 22C17.514 22 22 17.514 22 12C22 6.486 17.514 2 12 2ZM16.205 16.205C15.82 16.59 15.348 16.88 14.83 17.076C14.312 17.271 13.766 17.375 13.21 17.375C11.604 17.375 10.1 16.841 8.811 15.866L8.723 15.8C8.72 15.797 8.717 15.795 8.714 15.792C7.362 14.77 6.37 13.342 5.894 11.69C5.39 10.038 5.452 8.28 6.064 6.669C6.675 5.059 7.804 3.69 9.278 2.82C9.46 2.71 9.648 2.62 9.84 2.552C10.02 2.48 10.2 2.409 10.38 2.339C10.56 2.269 10.74 2.198 10.92 2.128C11.1 2.058 11.28 1.987 11.46 1.917C11.64 1.847 11.82 1.776 12 1.706L12.003 1.706C12.183 1.776 12.363 1.847 12.543 1.917C12.723 1.987 12.903 2.058 13.083 2.128C13.263 2.198 13.443 2.269 13.623 2.339C13.803 2.409 13.983 2.48 14.163 2.552C14.355 2.62 14.543 2.71 14.723 2.82C16.197 3.69 17.326 5.059 17.937 6.669C18.549 8.28 18.611 10.038 18.107 11.69C17.631 13.342 16.639 14.77 15.287 15.792C15.284 15.795 15.281 15.797 15.278 15.8L15.19 15.866C16.3 16.96 17.062 18.38 17.32 19.96C17.33 20.04 17.34 20.12 17.35 20.2C17.36 20.28 17.37 20.36 17.38 20.44C17.39 20.52 17.4 20.6 17.41 20.68C17.42 20.76 17.43 20.84 17.44 20.92C17.45 21 17.46 21.08 17.47 21.16C17.48 21.24 17.49 21.32 17.5 21.4C17.51 21.48 17.52 21.56 17.53 21.64C17.54 21.72 17.55 21.8 17.56 21.88C17.57 21.96 17.58 22.04 17.59 22.12L17.593 22.12C17.022 21.26 16.279 20.517 15.42 19.947C14.561 19.377 13.618 19 12.64 19C12.56 19 12.48 19 12.4 19C12.32 19 12.24 19 12.16 19C12.08 19 12 19 11.92 19C11.84 19 11.76 19 11.68 19C11.6 19 11.52 19 11.44 19C11.36 19 11.28 19 11.2 19C10.222 19 9.279 19.377 8.42 19.947C7.561 20.517 6.818 21.26 6.247 22.12C6.907 22.42 7.608 22.63 8.33 22.75C9.052 22.87 9.78 22.9 10.5 22.9C10.66 22.9 10.82 22.9 10.98 22.9C11.14 22.9 11.3 22.9 11.46 22.9C11.62 22.9 11.78 22.9 11.94 22.9C12.1 22.9 12.26 22.9 12.42 22.9C12.58 22.9 12.74 22.9 12.9 22.9C13.06 22.9 13.22 22.9 13.38 22.9C13.54 22.9 13.7 22.9 13.86 22.9C14.02 22.9 14.18 22.9 14.34 22.9C14.5 22.9 14.66 22.9 14.82 22.9C16.48 22.64 17.97 21.72 19.06 20.36C19.063 20.357 19.065 20.354 19.068 20.351C20.18 18.91 20.73 17.13 20.73 15.28C20.73 13.43 20.18 11.65 19.068 10.208C19.065 10.205 19.063 10.203 19.06 10.2C17.97 8.84 16.48 7.92 14.82 7.66C14.66 7.66 14.5 7.66 14.34 7.66C14.18 7.66 14.02 7.66 13.86 7.66C13.7 7.66 13.54 7.66 13.38 7.66C13.22 7.66 13.06 7.66 12.9 7.66C12.74 7.66 12.58 7.66 12.42 7.66C12.26 7.66 12.1 7.66 11.94 7.66C11.78 7.66 11.62 7.66 11.46 7.66C11.3 7.66 11.14 7.66 10.98 7.66C10.82 7.66 10.66 7.66 10.5 7.66C9.78 7.6 9.052 7.63 8.33 7.75C7.608 7.87 6.907 8.08 6.247 8.38C6.818 9.24 7.561 9.983 8.42 10.553C9.279 11.123 10.222 11.5 11.2 11.5C11.28 11.5 11.36 11.5 11.44 11.5C11.52 11.5 11.6 11.5 11.68 11.5C11.76 11.5 11.84 11.5 11.92 11.5C12 11.5 12.08 11.5 12.16 11.5C12.24 11.5 12.32 11.5 12.4 11.5C13.6 11.5 14.737 11.137 15.688 10.499L15.765 10.554C16.89 11.26 17.78 12.26 18.307 13.43C18.42 13.66 18.5 13.9 18.55 14.14C18.6 14.38 18.62 14.62 18.62 14.86C18.62 15.1 18.6 15.34 18.55 15.58C18.5 15.82 18.42 16.06 18.307 16.29C17.78 17.46 16.89 18.46 15.765 19.17L15.688 19.225C14.737 19.587 13.6 19.72 12.4 19.72C12.32 19.72 12.24 19.72 12.16 19.72C12.08 19.72 12 19.72 11.92 19.72C11.84 19.72 11.76 19.72 11.68 19.72C11.6 19.72 11.52 19.72 11.44 19.72C11.36 19.72 11.28 19.72 11.2 19.72C10.222 19.72 9.279 19.343 8.42 18.773C7.561 18.203 6.818 17.46 6.247 16.6C6.907 16.3 7.608 16.09 8.33 15.97C9.052 15.85 9.78 15.82 10.5 15.82C10.66 15.82 10.82 15.82 10.98 15.82C11.14 15.82 11.3 15.82 11.46 15.82C11.62 15.82 11.78 15.82 11.94 15.82C12.1 15.82 12.26 15.82 12.42 15.82C12.58 15.82 12.74 15.82 12.9 15.82C13.06 15.82 13.22 15.82 13.38 15.82C13.54 15.82 13.7 15.82 13.86 15.82C14.02 15.82 14.18 15.82 14.34 15.82C14.5 15.82 14.66 15.82 14.82 15.82C15.06 15.82 15.3 15.8 15.54 15.75C15.78 15.7 16.02 15.62 16.25 15.51C15.54 14.38 15.54 13.04 16.25 11.91C16.36 11.68 16.5 11.44 16.66 11.2C16.82 10.96 17 10.72 17.2 10.48C17.4 10.24 17.64 10 17.88 9.76C18.12 9.52 18.36 9.28 18.6 9.04C17.9 8.33 16.9 7.8 15.79 7.58C15.58 7.54 15.37 7.51 15.16 7.49C14.95 7.47 14.74 7.46 14.53 7.46C14.32 7.46 14.11 7.47 13.9 7.49C13.69 7.51 13.48 7.54 13.27 7.58C12.16 7.8 11.16 8.33 10.45 9.04C10.21 9.28 9.97 9.52 9.73 9.76C9.49 10 9.25 10.24 9.01 10.48C8.81 10.72 8.63 10.96 8.47 11.2C8.31 11.44 8.17 11.68 8.06 11.91C7.35 13.04 7.35 14.38 8.06 15.51C8.17 15.74 8.31 15.98 8.47 16.22C8.63 16.46 8.81 16.7 9.01 16.94C9.25 17.18 9.49 17.42 9.73 17.66C9.97 17.9 10.21 18.14 10.45 18.38C11.16 19.09 12.16 19.62 13.27 19.84C13.48 19.88 13.69 19.91 13.9 19.93C14.11 19.95 14.32 19.96 14.53 19.96C14.74 19.96 14.95 19.95 15.16 19.93C15.37 19.91 15.58 19.88 15.79 19.84C16.9 19.62 17.9 19.09 18.6 18.38C18.36 18.14 18.12 17.9 17.88 17.66C17.64 17.42 17.4 17.18 17.2 16.94C17 16.7 16.82 16.46 16.66 16.22C16.5 15.98 16.36 15.74 16.25 15.51L16.205 16.205Z"></path></svg>
+                        Pesan via WhatsApp
+                    </a>
+                    
+                    <a href="https://instagram.com/akarayasa.design" target="_blank" class="inline-flex items-center justify-center bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 hover-lift">
+                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        Lihat Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perubahan warna di config akan otomatis mengubah ikon & teks di sini -->
+        <section id="layanan" class="py-20 bg-white">
+            <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in-element">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Layanan Unggulan Kami</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Kami fokus pada tiga pilar desain untuk membangun identitas brand yang kuat.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-200 hover-lift fade-in-element">
+                        <div class="bg-primary text-white rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Desain Logo</h3>
+                        <p class="text-gray-600">Menciptakan identitas visual yang unik, profesional, dan tak terlupakan untuk brand Anda. Dimulai dari konsep hingga file master.</p>
+                    </div>
+
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-200 hover-lift fade-in-element" style="transition-delay: 150ms;">
+                        <div class="bg-primary text-white rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l-1.586-1.586a2 2 0 00-2.828 0L6 14m6-6l.01.01"></path><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Desain Poster & Grafis</h3>
+                        <p class="text-gray-600">Visual promosi yang menarik untuk media sosial, acara, atau cetak. Kami pastikan pesan Anda tersampaikan dengan kuat.</p>
+                    </div>
+
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-200 hover-lift fade-in-element" style="transition-delay: 300ms;">
+                        <div class="bg-primary text-white rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Desain UI/UX</h3>
+                        <p class="text-gray-600">Merancang antarmuka (UI) yang cantik dan pengalaman pengguna (UX) yang intuitif untuk website atau aplikasi mobile Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perubahan warna di config akan otomatis mengubah teks di sini -->
+        <section id="portofolio" class="py-20"> <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-element">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Portofolio Pilihan</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Beberapa karya terbaik yang telah kami selesaikan untuk klien.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg group fade-in-element">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhVcAm6CFlKOF-ClSUrhGlndKgQtKXYTB9XQ&s" alt="Contoh Desain Logo" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-gray-900">Logo Rebranding "Kopi Senja"</h4>
+                        <p class="text-primary text-sm">Desain Logo</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg group fade-in-element" style="transition-delay: 100ms;">
+                    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/901434172891973.64874a6d8b3e7.png" alt="Contoh Desain UI/UX" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-gray-900">Aplikasi Mobile "FinTrack"</h4>
+                        <p class="text-primary text-sm">Desain UI/UX</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg group fade-in-element" style="transition-delay: 200ms;">
+                    <img src="https://marketplace.canva.com/EAGYpHlk5hM/1/0/1131w/canva-hijau-dan-biru-ilustrasi-ajakan-menjaga-kebersihan-poster-NGyocxqqkZc.jpg" alt="Contoh Desain Poster" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-gray-900">Poster</h4>
+                        <p class="text-primary text-sm">Desain Poster</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg group sm:col-span-2 lg:col-span-1 fade-in-element" style="transition-delay: 300ms;">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfuiqjtmLX6Gqx0NG21sFEP3PPVazm8Kj06g&s" alt="Contoh Desain UI/UX" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-gray-900">Website E-Commerce "Nusantara"</h4>
+                        <p class="text-primary text-sm">Desain UI/UX</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg group fade-in-element" style="transition-delay: 400ms;">
+                    <img src="https://s3-figma-hubfile-images-production.figma.com/hub/file/carousel/img/23c0ec692656d46a4849430bb595b636c3c09f0f" alt="Contoh Desain Logo" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-gray-900">Branding Kit "BuildSpace"</h4>
+                        <p class="text-primary text-sm">Desain Logo</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg group fade-in-element" style="transition-delay: 500ms;">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzmxdsxmK5B9LscjtKDLnlAH-YpUdTkXc7QA&s" alt="Contoh Desain Poster" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-5">
+                        <h4 class="text-xl font-bold text-gray-900">Media Sosial</h4>
+                        <p class="text-primary text-sm">Desain Poster</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Perubahan warna di config akan otomatis mengubah tombol & teks di sini -->
+        <section id="cara-pesan" class="py-20 bg-white">
+            <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in-element">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Cara Pemesanan</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Hanya 3 langkah mudah untuk memulai proyek Anda bersama kami.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="flex flex-col items-center fade-in-element" style="transition-delay: 100ms;">
+                        <div class="bg-primary text-white rounded-full w-20 h-20 flex items-center justify-center mb-6 text-3xl font-extrabold">
+                            1
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Konsultasi</h3>
+                        <p class="text-gray-600 px-4">Hubungi kami via WhatsApp/IG, atau <a href="#ai-brief" class="text-primary underline font-medium">gunakan asisten AI</a> kami di bawah untuk menyusun brief.</p>
+                    </div>
+                    <div class="flex flex-col items-center fade-in-element" style="transition-delay: 200ms;">
+                        <div class="bg-primary text-white rounded-full w-20 h-20 flex items-center justify-center mb-6 text-3xl font-extrabold">
+                            2
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Proses Desain</h3>
+                        <p class="text-gray-600 px-4">Setelah brief disepakati, tim kami akan mulai mengerjakan keajaiban. Kami akan berikan update prosesnya.</p>
+                    </div>
+                    <div class="flex flex-col items-center fade-in-element" style="transition-delay: 300ms;">
+                        <div class="bg-primary text-white rounded-full w-20 h-20 flex items-center justify-center mb-6 text-3xl font-extrabold">
+                            3
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Revisi & Selesai</h3>
+                        <p class="text-gray-600 px-4">Kami berikan draf desain untuk Anda review. Lakukan revisi hingga puas, lalu kami kirimkan file final berkualitas tinggi.</p>
+                    </div>
+                </div>
+
+                <div id="ai-brief" class="mt-24 bg-gray-50 rounded-xl shadow-xl border border-gray-200 p-8 md:p-12 fade-in-element" style="transition-delay: 400ms;">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-3">Bingung Mulai Konsultasi?</h3>
+                    <p class="text-gray-600 text-center max-w-xl mx-auto mb-8">Biarkan Asisten AI kami membantu Anda menyusun draf brief desain pertama Anda.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="nama-bisnis" class="block text-sm font-medium text-gray-700 mb-2">Nama Bisnis/Produk Anda</label>
+                                <input type="text" id="nama-bisnis" class="w-full bg-white border border-gray-300 text-gray-900 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="Cth: Kopi Kenangan">
+                            </div>
+                            
+                            <div>
+                                <label for="layanan-brief" class="block text-sm font-medium text-gray-700 mb-2">Layanan yang Dibutuhkan</label>
+                                <select id="layanan-brief" class="w-full bg-white border border-gray-300 text-gray-900 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary">
+                                    <option value="Desain Logo">Desain Logo</option>
+                                    <option value="Desain Poster / Grafis">Desain Poster / Grafis</option>
+                                    <option value="Desain UI/UX">Desain UI/UX</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="gaya-desain" class="block text-sm font-medium text-gray-700 mb-2">Gaya Desain (Opsional)</label>
+                                <input type="text" id="gaya-desain" class="w-full bg-white border border-gray-300 text-gray-900 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="Cth: Minimalis, modern, elegan">
+                            </div>
+
+                            <div>
+                                <label for="deskripsi-bisnis" class="block text-sm font-medium text-gray-700 mb-2">Deskripsi Singkat Bisnis Anda</label>
+                                <textarea id="deskripsi-bisnis" rows="4" class="w-full bg-white border border-gray-300 text-gray-900 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="Cth: Kami menjual kopi susu kekinian untuk anak muda di perkotaan..."></textarea>
+                            </div>
+                            
+                            <button id="generate-brief-button" class="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 rounded-lg transition duration-300 flex items-center justify-center text-lg">
+                                ✨ Buatkan Draf Brief Saya!
+                            </button>
+                            <p id="brief-loading" class="text-center text-primary" style="display: none;">Sedang memproses...</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <label for="output-brief" class="block text-sm font-medium text-gray-700 mb-2">Hasil Draf Brief Anda:</label>
+                            <textarea id="output-brief" rows="12" class="w-full bg-white border border-gray-300 text-gray-600 rounded-lg p-4" placeholder="Hasil brief AI akan muncul di sini..." readonly></textarea>
+                            <button id="copy-brief-button" class="w-full bg-gray-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                                Salin Teks Brief
+                            </button>
+                            <p id="copy-success" class="text-center text-green-500" style="display: none;">Berhasil disalin!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perubahan warna di config akan otomatis mengubah tombol di sini -->
+        <section id="kritik" class="py-20"> <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16 fade-in-element">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Ada Masukan untuk Kami?</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Kami selalu ingin berkembang. Beri tahu kami kritik atau saran Anda untuk Akarayasa.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-xl border border-gray-200 p-8 md:p-12 fade-in-element" style="transition-delay: 200ms;">
+                
+                <form id="kritik-form" class="space-y-6">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nama-kritik" class="block text-sm font-medium text-gray-700 mb-2">Nama Anda</label>
+                            <input type="text" id="nama-kritik" name="nama" class="w-full bg-white border border-gray-300 text-gray-900 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div>
+                            <label for="email-kritik" class="block text-sm font-medium text-gray-700 mb-2">Email Anda</label>
+                            <input type="email" id="email-kritik" name="email" class="w-full bg-white border border-gray-300 text-gray-900 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="email@anda.com" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="pesan-kritik" class="block text-sm font-medium text-gray-700 mb-2">Kritik & Saran Anda</label>
+                        <textarea id="pesan-kritik" name="pesan" rows="6" class="w-full bg-white border border-gray-300 text-gray-900 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-gray-400" placeholder="Tuliskan masukan Anda di sini..." required></textarea>
+                    </div>
+                    
+                    <div>
+                        <button type="button" id="kirim-kritik-button" class="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 rounded-lg transition duration-300 flex items-center justify-center text-lg">
+                            Kirim Masukan via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+        </section>
+
+        <!-- ▼▼▼ BAGIAN KONTAK DIUBAH MENJADI GRADASI ▼▼▼ -->
+        <section id="kontak" class="py-24 sm:py-32 bg-gradient-to-r from-indigo-600 to-purple-600">
+            <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 fade-in-element">
+                    Siap Memulai Proyek Anda?
+                </h2>
+                <p class="text-lg md:text-xl text-indigo-100 max-w-2xl mx-auto mb-10 fade-in-element" style="transition-delay: 100ms;">
+                    Jangan ragu untuk berkonsultasi. Klik tombol di bawah untuk terhubung langsung dengan tim kami.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in-element" style="transition-delay: 200ms;">
+                    <a href="https://wa.me/6283167602196?text=Halo%20Akarayasa,%20saya%20ingin%20memesan%20jasa%20desain." target="_blank" class="inline-flex items-center justify-center bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-10 rounded-lg text-lg transition duration-300 hover-lift shadow-lg">
+                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.486 2 2 6.486 2 12C2 17.514 6.486 22 12 22C17.514 22 22 17.514 22 12C22 6.486 17.514 2 12 2ZM16.205 16.205C15.82 16.59 15.348 16.88 14.83 17.076C14.312 17.271 13.766 17.375 13.21 17.375C11.604 17.375 10.1 16.841 8.811 15.866L8.723 15.8C8.72 15.797 8.717 15.795 8.714 15.792C7.362 14.77 6.37 13.342 5.894 11.69C5.39 10.038 5.452 8.28 6.064 6.669C6.675 5.059 7.804 3.69 9.278 2.82C9.46 2.71 9.648 2.62 9.84 2.552C10.02 2.48 10.2 2.409 10.38 2.339C10.56 2.269 10.74 2.198 10.92 2.128C11.1 2.058 11.28 1.987 11.46 1.917C11.64 1.847 11.82 1.776 12 1.706L12.003 1.706C12.183 1.776 12.363 1.847 12.543 1.917C12.723 1.987 12.903 2.058 13.083 2.128C13.263 2.198 13.443 2.269 13.623 2.339C13.803 2.409 13.983 2.48 14.163 2.552C14.355 2.62 14.543 2.71 14.723 2.82C16.197 3.69 17.326 5.059 17.937 6.669C18.549 8.28 18.611 10.038 18.107 11.69C17.631 13.342 16.639 14.77 15.287 15.792C15.284 15.795 15.281 15.797 15.278 15.8L15.19 15.866C16.3 16.96 17.062 18.38 17.32 19.96C17.33 20.04 17.34 20.12 17.35 20.2C17.36 20.28 17.37 20.36 17.38 20.44C17.39 20.52 17.4 20.6 17.41 20.68C17.42 20.76 17.43 20.84 17.44 20.92C17.45 21 17.46 21.08 17.47 21.16C17.48 21.24 17.49 21.32 17.5 21.4C17.51 21.48 17.52 21.56 17.53 21.64C17.54 21.72 17.55 21.8 17.56 21.88C17.57 21.96 17.58 22.04 17.59 22.12L17.593 22.12C17.022 21.26 16.279 20.517 15.42 19.947C14.561 19.377 13.618 19 12.64 19C12.56 19 12.48 19 12.4 19C12.32 19 12.24 19 12.16 19C12.08 19 12 19 11.92 19C11.84 19 11.76 19 11.68 19C11.6 19 11.52 19 11.44 19C11.36 19 11.28 19 11.2 19C10.222 19 9.279 19.377 8.42 19.947C7.561 20.517 6.818 21.26 6.247 22.12C6.907 22.42 7.608 22.63 8.33 22.75C9.052 22.87 9.78 22.9 10.5 22.9C10.66 22.9 10.82 22.9 10.98 22.9C11.14 22.9 11.3 22.9 11.46 22.9C11.62 22.9 11.78 22.9 11.94 22.9C12.1 22.9 12.26 22.9 12.42 22.9C12.58 22.9 12.74 22.9 12.9 22.9C13.06 22.9 13.22 22.9 13.38 22.9C13.54 22.9 13.7 22.9 13.86 22.9C14.02 22.9 14.18 22.9 14.34 22.9C14.5 22.9 14.66 22.9 14.82 22.9C16.48 22.64 17.97 21.72 19.06 20.36C19.063 20.357 19.065 20.354 19.068 20.351C20.18 18.91 20.73 17.13 20.73 15.28C20.73 13.43 20.18 11.65 19.068 10.208C19.065 10.205 19.063 10.203 19.06 10.2C17.97 8.84 16.48 7.92 14.82 7.66C14.66 7.66 14.5 7.66 14.34 7.66C14.18 7.66 14.02 7.66 13.86 7.66C13.7 7.66 13.54 7.66 13.38 7.66C13.22 7.66 13.06 7.66 12.9 7.66C12.74 7.66 12.58 7.66 12.42 7.66C12.26 7.66 12.1 7.66 11.94 7.66C11.78 7.66 11.62 7.66 11.46 7.66C11.3 7.66 11.14 7.66 10.98 7.66C10.82 7.66 10.66 7.66 10.5 7.66C9.78 7.6 9.052 7.63 8.33 7.75C7.608 7.87 6.907 8.08 6.247 8.38C6.818 9.24 7.561 9.983 8.42 10.553C9.279 11.123 10.222 11.5 11.2 11.5C11.28 11.5 11.36 11.5 11.44 11.5C11.52 11.5 11.6 11.5 11.68 11.5C11.76 11.5 11.84 11.5 11.92 11.5C12 11.5 12.08 11.5 12.16 11.5C12.24 11.5 12.32 11.5 12.4 11.5C13.6 11.5 14.737 11.137 15.688 10.499L15.765 10.554C16.89 11.26 17.78 12.26 18.307 13.43C18.42 13.66 18.5 13.9 18.55 14.14C18.6 14.38 18.62 14.62 18.62 14.86C18.62 15.1 18.6 15.34 18.55 15.58C18.5 15.82 18.42 16.06 18.307 16.29C17.78 17.46 16.89 18.46 15.765 19.17L15.688 19.225C14.737 19.587 13.6 19.72 12.4 19.72C12.32 19.72 12.24 19.72 12.16 19.72C12.08 19.72 12 19.72 11.92 19.72C11.84 19.72 11.76 19.72 11.68 19.72C11.6 19.72 11.52 19.72 11.44 19.72C11.36 19.72 11.28 19.72 11.2 19.72C10.222 19.72 9.279 19.343 8.42 18.773C7.561 18.203 6.818 17.46 6.247 16.6C6.907 16.3 7.608 16.09 8.33 15.97C9.052 15.85 9.78 15.82 10.5 15.82C10.66 15.82 10.82 15.82 10.98 15.82C11.14 15.82 11.3 15.82 11.46 15.82C11.62 15.82 11.78 15.82 11.94 15.82C12.1 15.82 12.26 15.82 12.42 15.82C12.58 15.82 12.74 15.82 12.9 15.82C13.06 15.82 13.22 15.82 13.38 15.82C13.54 15.82 13.7 15.82 13.86 15.82C14.02 15.82 14.18 15.82 14.34 15.82C14.5 15.82 14.66 15.82 14.82 15.82C15.06 15.82 15.3 15.8 15.54 15.75C15.78 15.7 16.02 15.62 16.25 15.51C15.54 14.38 15.54 13.04 16.25 11.91C16.36 11.68 16.5 11.44 16.66 11.2C16.82 10.96 17 10.72 17.2 10.48C17.4 10.24 17.64 10 17.88 9.76C18.12 9.52 18.36 9.28 18.6 9.04C17.9 8.33 16.9 7.8 15.79 7.58C15.58 7.54 15.37 7.51 15.16 7.49C14.95 7.47 14.74 7.46 14.53 7.46C14.32 7.46 14.11 7.47 13.9 7.49C13.69 7.51 13.48 7.54 13.27 7.58C12.16 7.8 11.16 8.33 10.45 9.04C10.21 9.28 9.97 9.52 9.73 9.76C9.49 10 9.25 10.24 9.01 10.48C8.81 10.72 8.63 10.96 8.47 11.2C8.31 11.44 8.17 11.68 8.06 11.91C7.35 13.04 7.35 14.38 8.06 15.51C8.17 15.74 8.31 15.98 8.47 16.22C8.63 16.46 8.81 16.7 9.01 16.94C9.25 17.18 9.49 17.42 9.73 17.66C9.97 17.9 10.21 18.14 10.45 18.38C11.16 19.09 12.16 19.62 13.27 19.84C13.48 19.88 13.69 19.91 13.9 19.93C14.11 19.95 14.32 19.96 14.53 19.96C14.74 19.96 14.95 19.95 15.16 19.93C15.37 19.91 15.58 19.88 15.79 19.84C16.9 19.62 17.9 19.09 18.6 18.38C18.36 18.14 18.12 17.9 17.88 17.66C17.64 17.42 17.4 17.18 17.2 16.94C17 16.7 16.82 16.46 16.66 16.22C16.5 15.98 16.36 15.74 16.25 15.51L16.205 16.205Z"></path></svg>
+                        Hubungi via WhatsApp
+                    </a>
+                    
+                    <a href="https://www.instagram.com/mohamadakfry?igsh=cXp2eDJpc25mZzlp" target="_blank" class="inline-flex items-center justify-center bg-white hover:bg-gray-100 text-primary font-bold py-4 px-10 rounded-lg text-lg transition duration-300 hover-lift shadow-lg">
+                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        DM Instagram Kami
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div>
+                    <a href="#" class="text-2xl font-extrabold text-gray-900">
+                        Akarayasa<span class="text-primary">.</span>
+                    </a>
+                    <p class="text-gray-600 mt-2">Wujudkan Visi Kreatif Anda.</p>
+                </div>
+                <div class="flex space-x-6 mt-6 md:mt-0">
+                    <a href="https://wa.me/6283167602196" target="_blank" class="text-gray-500 hover:text-primary transition duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.486 2 2 6.486 2 12C2 17.514 6.486 22 12 22C17.514 22 22 17.514 22 12C22 6.486 17.514 2 12 2ZM16.205 16.205C15.82 16.59 15.348 16.88 14.83 17.076C14.312 17.271 13.766 17.375 13.21 17.375C11.604 17.375 10.1 16.841 8.811 15.866L8.723 15.8C8.72 15.797 8.717 15.795 8.714 15.792C7.362 14.77 6.37 13.342 5.894 11.69C5.39 10.038 5.452 8.28 6.064 6.669C6.675 5.059 7.804 3.69 9.278 2.82C9.46 2.71 9.648 2.62 9.84 2.552C10.02 2.48 10.2 2.409 10.38 2.339C10.56 2.269 10.74 2.198 10.92 2.128C11.1 2.058 11.28 1.987 11.46 1.917C11.64 1.847 11.82 1.776 12 1.706L12.003 1.706C12.183 1.776 12.363 1.847 12.543 1.917C12.723 1.987 12.903 2.058 13.083 2.128C13.263 2.198 13.443 2.269 13.623 2.339C13.803 2.409 13.983 2.48 14.163 2.552C14.355 2.62 14.543 2.71 14.723 2.82C16.197 3.69 17.326 5.059 17.937 6.669C18.549 8.28 18.611 10.038 18.107 11.69C17.631 13.342 16.639 14.77 15.287 15.792C15.284 15.795 15.281 15.797 15.278 15.8L15.19 15.866C16.3 16.96 17.062 18.38 17.32 19.96C17.33 20.04 17.34 20.12 17.35 20.2C17.36 20.28 17.37 20.36 17.38 20.44C17.39 20.52 17.4 20.6 17.41 20.68C17.42 20.76 17.43 20.84 17.44 20.92C17.45 21 17.46 21.08 17.47 21.16C17.48 21.24 17.49 21.32 17.5 21.4C17.51 21.48 17.52 21.56 17.53 21.64C17.54 21.72 17.55 21.8 17.56 21.88C17.57 21.96 17.58 22.04 17.59 22.12L17.593 22.12C17.022 21.26 16.279 20.517 15.42 19.947C14.561 19.377 13.618 19 12.64 19C12.56 19 12.48 19 12.4 19C12.32 19 12.24 19 12.16 19C12.08 19 12 19 11.92 19C11.84 19 11.76 19 11.68 19C11.6 19 11.52 19 11.44 19C11.36 19 11.28 19 11.2 19C10.222 19 9.279 19.377 8.42 19.947C7.561 20.517 6.818 21.26 6.247 22.12C6.907 22.42 7.608 22.63 8.33 22.75C9.052 22.87 9.78 22.9 10.5 22.9C10.66 22.9 10.82 22.9 10.98 22.9C11.14 22.9 11.3 22.9 11.46 22.9C11.62 22.9 11.78 22.9 11.94 22.9C12.1 22.9 12.26 22.9 12.42 22.9C12.58 22.9 12.74 22.9 12.9 22.9C13.06 22.9 13.22 22.9 13.38 22.9C13.54 22.9 13.7 22.9 13.86 22.9C14.02 22.9 14.18 22.9 14.34 22.9C14.5 22.9 14.66 22.9 14.82 22.9C16.48 22.64 17.97 21.72 19.06 20.36C19.063 20.357 19.065 20.354 19.068 20.351C20.18 18.91 20.73 17.13 20.73 15.28C20.73 13.43 20.18 11.65 19.068 10.208C19.065 10.205 19.063 10.203 19.06 10.2C17.97 8.84 16.48 7.92 14.82 7.66C14.66 7.66 14.5 7.66 14.34 7.66C14.18 7.66 14.02 7.66 13.86 7.66C13.7 7.66 13.54 7.66 13.38 7.66C13.22 7.66 13.06 7.66 12.9 7.66C12.74 7.66 12.58 7.66 12.42 7.66C12.26 7.66 12.1 7.66 11.94 7.66C11.78 7.66 11.62 7.66 11.46 7.66C11.3 7.66 11.14 7.66 10.98 7.66C10.82 7.66 10.66 7.66 10.5 7.66C9.78 7.6 9.052 7.63 8.33 7.75C7.608 7.87 6.907 8.08 6.247 8.38C6.818 9.24 7.561 9.983 8.42 10.553C9.279 11.123 10.222 11.5 11.2 11.5C11.28 11.5 11.36 11.5 11.44 11.5C11.52 11.5 11.6 11.5 11.68 11.5C11.76 11.5 11.84 11.5 11.92 11.5C12 11.5 12.08 11.5 12.16 11.5C12.24 11.5 12.32 11.5 12.4 11.5C13.6 11.5 14.737 11.137 15.688 10.499L15.765 10.554C16.89 11.26 17.78 12.26 18.307 13.43C18.42 13.66 18.5 13.9 18.55 14.14C18.6 14.38 18.62 14.62 18.62 14.86C18.62 15.1 18.6 15.34 18.55 15.58C18.5 15.82 18.42 16.06 18.307 16.29C17.78 17.46 16.89 18.46 15.765 19.17L15.688 19.225C14.737 19.587 13.6 19.72 12.4 19.72C12.32 19.72 12.24 19.72 12.16 19.72C12.08 19.72 12 19.72 11.92 19.72C11.84 19.72 11.76 19.72 11.68 19.72C11.6 19.72 11.52 19.72 11.44 19.72C11.36 19.72 11.28 19.72 11.2 19.72C10.222 19.72 9.279 19.343 8.42 18.773C7.561 18.203 6.818 17.46 6.247 16.6C6.907 16.3 7.608 16.09 8.33 15.97C9.052 15.85 9.78 15.82 10.5 15.82C10.66 15.82 10.82 15.82 10.98 15.82C11.14 15.82 11.3 15.82 11.46 15.82C11.62 15.82 11.78 15.82 11.94 15.82C12.1 15.82 12.26 15.82 12.42 15.82C12.58 15.82 12.74 15.82 12.9 15.82C13.06 15.82 13.22 15.82 13.38 15.82C13.54 15.82 13.7 15.82 13.86 15.82C14.02 15.82 14.18 15.82 14.34 15.82C14.5 15.82 14.66 15.82 14.82 15.82C15.06 15.82 15.3 15.8 15.54 15.75C15.78 15.7 16.02 15.62 16.25 15.51C15.54 14.38 15.54 13.04 16.25 11.91C16.36 11.68 16.5 11.44 16.66 11.2C16.82 10.96 17 10.72 17.2 10.48C17.4 10.24 17.64 10 17.88 9.76C18.12 9.52 18.36 9.28 18.6 9.04C17.9 8.33 16.9 7.8 15.79 7.58C15.58 7.54 15.37 7.51 15.16 7.49C14.95 7.47 14.74 7.46 14.53 7.46C14.32 7.46 14.11 7.47 13.9 7.49C13.69 7.51 13.48 7.54 13.27 7.58C12.16 7.8 11.16 8.33 10.45 9.04C10.21 9.28 9.97 9.52 9.73 9.76C9.49 10 9.25 10.24 9.01 10.48C8.81 10.72 8.63 10.96 8.47 11.2C8.31 11.44 8.17 11.68 8.06 11.91C7.35 13.04 7.35 14.38 8.06 15.51C8.17 15.74 8.31 15.98 8.47 16.22C8.63 16.46 8.81 16.7 9.01 16.94C9.25 17.18 9.49 17.42 9.73 17.66C9.97 17.9 10.21 18.14 10.45 18.38C11.16 19.09 12.16 19.62 13.27 19.84C13.48 19.88 13.69 19.91 13.9 19.93C14.11 19.95 14.32 19.96 14.53 19.96C14.74 19.96 14.95 19.95 15.16 19.93C15.37 19.91 15.58 19.88 15.79 19.84C16.9 19.62 17.9 19.09 18.6 18.38C18.36 18.14 18.12 17.9 17.88 17.66C17.64 17.42 17.4 17.18 17.2 16.94C17 16.7 16.82 16.46 16.66 16.22C16.5 15.98 16.36 15.74 16.25 15.51L16.205 16.205Z"></path></svg>
+                        <span class="sr-only">WhatsApp</span>
+                    </a>
+                    <a href="https://www.instagram.com/mohamadakfry?igsh=cXp2eDJpc25mZzlp" target="_blank" class="text-gray-500 hover:text-primary transition duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073 1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        <span class="sr-only">Instagram</span>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-200 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Akarayasa. Seluruh hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Script Menu Mobile ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuButton) {
+                menuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            document.querySelectorAll('#mobile-menu a').forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- Script Animasi Scroll ---
+            const elementsToFadeIn = document.querySelectorAll('.fade-in-element');
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 }); 
+                elementsToFadeIn.forEach(el => {
+                    observer.observe(el);
+                });
+            } else {
+                elementsToFadeIn.forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }
+
+            // --- Fungsi fetchWithBackoff ---
+            async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        if (response.status === 429 && retries > 0) {
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                        }
+                        const errorData = await response.json().catch(() => null);
+                        let errorMessage = `HTTP error! status: ${response.status}`;
+                        if(errorData && errorData.text) {
+                            errorMessage = errorData.text;
+                        } else if (response.statusText) {
+                            errorMessage = response.statusText;
+                        }
+                        throw new Error(errorMessage);
+                    }
+                    return response.json();
+                } catch (error) {
+                    if (retries > 0) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                    } else {
+                        throw error;
+                    }
+                }
+            }
+
+            // --- Script GEMINI API (Formulir 1) ---
+            const generateButton = document.getElementById('generate-brief-button');
+            const copyButton = document.getElementById('copy-brief-button');
+            const outputBrief = document.getElementById('output-brief');
+            const loadingText = document.getElementById('brief-loading');
+            const copySuccessText = document.getElementById('copy-success');
+
+            if (generateButton) {
+                generateButton.addEventListener('click', async () => {
+                    const namaBisnis = document.getElementById('nama-bisnis').value;
+                    const layanan = document.getElementById('layanan-brief').value;
+                    const gaya = document.getElementById('gaya-desain').value;
+                    const deskripsi = document.getElementById('deskripsi-bisnis').value;
+
+                    if (!namaBisnis || !deskripsi) {
+                        outputBrief.value = "Mohon isi setidaknya Nama Bisnis dan Deskripsi Singkat.";
+                        return;
+                    }
+
+                    loadingText.style.display = 'block';
+                    outputBrief.value = "";
+                    generateButton.disabled = true;
+
+                    // INI ADALAH PROMPT UNTUK AI
+                    const systemPrompt = "Anda adalah asisten desainer grafis yang sangat profesional dan ramah untuk agensi desain 'Akarayasa'. Tugas Anda adalah mengambil masukan mentah dari klien dan mengubahnya menjadi draf brief (permintaan desain) yang jelas, ringkas, dan profesional. Gunakan bahasa yang sopan dan terstruktur. Susun brief dalam poin-poin. Selalu sertakan semua informasi yang diberikan klien.";
+                    
+                    const userQuery = `
+                    Tolong buatkan draf brief desain untuk klien kami berdasarkan informasi berikut:
+                    - Nama Bisnis: ${namaBisnis}
+                    - Layanan yang Dibutuhkan: ${layanan}
+                    - Gaya Desain yang Diinginkan: ${gaya || 'Belum ditentukan oleh klien'}
+                    - Deskripsi Bisnis: ${deskripsi}
+
+                    Susun ini menjadi brief yang siap dikirim ke tim desainer kami. Mulailah dengan "Halo Tim Akarayasa, berikut adalah draf brief untuk proyek baru:"
+                    `;
+                    
+                    // Ganti dengan URL API dan Model yang Sesuai
+                    const apiKey = ""; // Biarkan kosong, akan diisi oleh Canvas
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: {
+                            parts: [{ text: systemPrompt }]
+                        },
+                    };
+
+                    try {
+                        const result = await fetchWithBackoff(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const candidate = result.candidates?.[0];
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            outputBrief.value = candidate.content.parts[0].text;
+                        } else {
+                            throw new Error("Respon dari AI tidak valid atau tidak mengandung teks.");
+                        }
+
+                    } catch (error) {
+                        console.error("Error calling Gemini API:", error);
+                        outputBrief.value = `Maaf, terjadi kesalahan saat menghubungi asisten AI: ${error.message}. Silakan coba lagi nanti.`;
+                    } finally {
+                        loadingText.style.display = 'none';
+                        generateButton.disabled = false;
+                    }
+                });
+            }
+
+            // --- Fungsi Copy (dari Formulir 1) ---
+            if (copyButton) {
+                copyButton.addEventListener('click', () => {
+                    outputBrief.select();
+                    outputBrief.setSelectionRange(0, 99999); 
+                    try {
+                        // Gunakan document.execCommand('copy') sebagai fallback
+                        const successful = document.execCommand('copy');
+                        if (!successful) {
+                            throw new Error('Copy command was not successful');
+                        }
+                        copySuccessText.style.display = 'block';
+                        setTimeout(() => {
+                            copySuccessText.style.display = 'none';
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Gagal menyalin teks: ', err);
+                        // Jika execCommand gagal, beri tahu pengguna
+                        alert('Gagal menyalin. Silakan salin secara manual.');
+                    }
+                    window.getSelection().removeAllRanges();
+                });
+            }
+
+            // --- Script KRITIK & SARAN (Formulir 2) ---
+            const kirimKritikButton = document.getElementById('kirim-kritik-button');
+            const kritikForm = document.getElementById('kritik-form');
+
+            if (kirimKritikButton) {
+                kirimKritikButton.addEventListener('click', () => {
+                    // 1. Ambil data dari form
+                    const nama = document.getElementById('nama-kritik').value;
+                    const email = document.getElementById('email-kritik').value;
+                    const pesan = document.getElementById('pesan-kritik').value;
+
+                    // 2. Validasi sederhana
+                    if (!nama || !email || !pesan) {
+                        // Menggunakan dialog kustom sederhana (karena alert() dibatasi)
+                        const formContainer = kirimKritikButton.closest('div');
+                        let errorMsg = document.getElementById('kritik-error');
+                        if (!errorMsg) {
+                            errorMsg = document.createElement('p');
+                            errorMsg.id = 'kritik-error';
+                            errorMsg.className = 'text-red-500 text-sm text-center';
+                            formContainer.parentNode.insertBefore(errorMsg, formContainer);
+                        }
+                        errorMsg.textContent = 'Mohon isi semua field (Nama, Email, dan Pesan).';
+                        return;
+                    } else {
+                        let errorMsg = document.getElementById('kritik-error');
+                        if (errorMsg) errorMsg.textContent = '';
+                    }
+
+
+                    // 3. ▼▼▼ GANTI DENGAN NOMOR WA ANDA ▼▼▼
+                    const nomorWA = "6283167602196"; // Ganti dengan nomor Anda (format 62...)
+
+                    // 4. Susun template pesan
+                    const templatePesan = `
+Halo Akarayasa,
+
+Saya ingin memberikan kritik/saran:
+
+*Nama:* ${nama}
+*Email:* ${email}
+*Pesan:*
+${pesan}
+                    `;
+
+                    // 5. Buat URL WhatsApp
+                    const pesanWA = encodeURIComponent(templatePesan.trim());
+                    const urlWA = `https://wa.me/${nomorWA}?text=${pesanWA}`;
+
+                    // 6. Buka WhatsApp di tab baru
+                    window.open(urlWA, '_blank');
+                    
+                    // 7. Bersihkan form
+                    kritikForm.reset();
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
